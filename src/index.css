@@ -1,0 +1,607 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+section {
+  padding: 50px 8%;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  background: #111827;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 8%;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  border-bottom: 1px solid #334155;
+
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.3);
+}
+
+.navbar h2 {
+  color: #818cf8;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.links button {
+  background: transparent;
+  color: #e2e8f0;
+  border: none;
+  font-size: 0.95rem;
+  padding: 8px;
+}
+
+.links button:hover {
+  color: #818cf8;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  min-height: calc(100vh - 80px);
+
+  background-image: url(
+    "https://wallpapercave.com/wp/wp1837547.jpg"
+  );
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+
+  max-width: 800px;
+
+  padding: 20px;
+}
+
+.hero-overlay h1 {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  color: white;
+
+  text-shadow:
+    0 0 15px rgba(0,0,0,0.8);
+}
+
+.hero-overlay p {
+  font-size: 1.2rem;
+  color: #e2e8f0;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+.hero-overlay button {
+  font-size: 1rem;
+  padding: 14px 30px;
+}
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  background: #6366f1;
+  color: white;
+
+  border: none;
+
+  padding: 12px 22px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #4f46e5;
+}
+
+.added-btn {
+  background: #22c55e !important;
+}
+
+.added-btn:hover {
+  background: #22c55e !important;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+.page-title {
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 2.3rem;
+}
+
+/* =========================
+   CATEGORY GRID
+========================= */
+
+.anime-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 25px;
+}
+
+/* =========================
+   CATEGORY CARD
+========================= */
+
+.anime-card {
+  background: #1e293b;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  border: 1px solid #334155;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.anime-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #6366f1;
+
+  box-shadow:
+    0 15px 30px rgba(99,102,241,0.25);
+}
+
+.anime-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.anime-card h3 {
+  padding: 18px;
+  text-align: center;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.product-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 25px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.card {
+  background: #1e293b;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  border: 1px solid #334155;
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+
+  border-color: #6366f1;
+
+  box-shadow:
+    0 15px 30px rgba(99,102,241,0.25);
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.price {
+  color: #cbd5e1;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   ANIME TAG
+========================= */
+
+.anime-tag {
+  display: inline-block;
+
+  background: #6366f1;
+
+  color: white;
+
+  padding: 5px 12px;
+
+  border-radius: 20px;
+
+  font-size: 0.75rem;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+input[type="text"] {
+  width: 100%;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  border: 1px solid #334155;
+
+  background: #1e293b;
+
+  color: white;
+
+  margin-bottom: 25px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form {
+  max-width: 600px;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form input,
+.form textarea {
+
+  background: #1e293b;
+
+  border: 1px solid #334155;
+
+  color: white;
+
+  border-radius: 10px;
+
+  padding: 14px;
+}
+
+.form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus {
+
+  outline: none;
+
+  border-color: #6366f1;
+}
+
+.msg {
+  color: #22c55e;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* =========================
+   CART
+========================= */
+
+.cart-item {
+
+  background: #1e293b;
+
+  border: 1px solid #334155;
+
+  padding: 18px;
+
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-total {
+
+  text-align: right;
+
+  font-size: 1.4rem;
+
+  margin-top: 25px;
+
+  font-weight: 700;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+  max-width: 900px;
+  margin: auto;
+}
+
+.about p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #cbd5e1;
+}
+
+.about ul {
+  margin-left: 25px;
+}
+
+.about li {
+  margin-bottom: 10px;
+}
+
+/* =========================
+   ADMIN
+========================= */
+
+.admin-box {
+  text-align: center;
+}
+
+.admin-box h2 {
+  margin-bottom: 20px;
+}
+
+/* =========================
+   ERROR FALLBACK
+========================= */
+
+.fallback {
+
+  min-height: 60vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+.fallback h2 {
+  color: #ef4444;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-btn {
+  margin-bottom: 25px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+  margin-top: auto;
+
+  background: #111827;
+
+  border-top: 1px solid #334155;
+
+  text-align: center;
+
+  padding: 30px;
+}
+
+footer p {
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .links {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .page-title {
+    font-size: 1.8rem;
+  }
+
+  section {
+    padding: 40px 5%;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box {
+
+  max-width: 600px;
+
+  margin: auto;
+
+  background: #1e293b;
+
+  border: 1px solid #334155;
+
+  border-radius: 16px;
+
+  padding: 30px;
+
+  text-align: center;
+}
+
+.contact-box h3 {
+
+  margin-bottom: 20px;
+
+  color: #818cf8;
+}
+
+.contact-box p {
+
+  margin-bottom: 12px;
+
+  color: #cbd5e1;
+
+  line-height: 1.6;
+}
+.contact-box hr {
+
+  border: none;
+
+  height: 1px;
+
+  background: #334155;
+
+  margin: 20px 0;
+}
+
+.contact-box h2 {
+
+  margin-top: 20px;
+
+  color: #22c55e;
+}
